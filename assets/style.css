@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Cores: troque aqui para mudar o site inteiro. */
+:root {
+  color-scheme: light dark;
+  --petroleo: #0b4a4f;
+  --sobre-petroleo: #eef7f5;
+  --petroleo-suave: #b5d5d2;
+  --amarelo: #ffc53d;
+  --fundo: #f7f9f9;
+  --painel: #e6eeee;
+  --texto: #14292c;
+  --suave: #4a6063;
+  --linha: #c6d4d4;
+  --link: #0b6169;
+  --titulos: "Bricolage Grotesque", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --petroleo: #0a3b40;
+    --fundo: #0b1719;
+    --painel: #12262a;
+    --texto: #e3eded;
+    --suave: #9fb4b5;
+    --linha: #2a4246;
+    --link: #7dd0d3;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.largura { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 1.5rem; font-weight: 700; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; border-radius: 2px; }
+main a:focus-visible { outline-color: var(--link); }
+
+.pular { position: absolute; left: 1rem; top: -5rem; z-index: 1; padding: 0.6rem 1rem; background: var(--amarelo); color: #14292c; }
+.pular:focus { top: 1rem; }
+
+/* Topo */
+.topo { background: var(--petroleo); color: var(--sobre-petroleo); }
+.topo a { color: inherit; }
+.menu { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: 1rem; }
+.menu a { padding-block: 0.6rem; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.apresentacao { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3.5rem, 10vw, 7rem); }
+h1 { font-size: clamp(3.25rem, 1.5rem + 8.5vw, 7.5rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.035em; }
+.apresentacao p { margin-top: 1.75rem; max-width: 36ch; font-size: clamp(1.2rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.45; color: var(--petroleo-suave); }
+.apresentacao strong { color: var(--sobre-petroleo); font-weight: 600; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+.topo .botao, .contato .botao { display: inline-block; padding: 0.8rem 1.4rem; border-radius: 0.4rem; background: var(--amarelo); color: #14292c; font-weight: 650; text-decoration: none; }
+.botao:hover { filter: brightness(1.08); }
+
+/* Seções */
+main section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.destaque > p { margin-top: 1rem; }
+.fluxo { margin: 2.5rem 0 0; padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--painel); border-radius: 0.75rem; }
+.fluxo ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem; }
+.fluxo ol + ol { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--linha); }
+.fluxo li { position: relative; }
+.fluxo li + li::before { content: "→"; position: absolute; left: -2.1rem; top: 0; font-size: 1.4rem; line-height: 1.3; color: var(--suave); }
+.fluxo b { display: block; font: 700 1.25rem/1.4 var(--titulos); }
+.fluxo span { display: block; color: var(--suave); font-size: 0.9375rem; line-height: 1.5; }
+.fluxo figcaption { margin-top: 2rem; max-width: 62ch; color: var(--suave); font-size: 0.9375rem; }
+.destaque > .tecnicas { margin-top: 2rem; }
+.link-projeto { display: inline-block; margin-top: 1rem; padding-block: 0.4rem; font-weight: 600; }
+
+.projetos { border-top: 1px solid var(--linha); }
+.projeto { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.75rem 3rem; padding-block: 2.25rem; }
+.projeto + .projeto { border-top: 1px solid var(--linha); }
+.projetos h2 { margin-bottom: 1.25rem; }
+.projeto .com { margin-top: 0.6rem; color: var(--suave); font-size: 0.9375rem; }
+
+.tecnologias { border-top: 1px solid var(--linha); }
+.tecnologias dl { margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; }
+.tecnologias dt { color: var(--suave); }
+.tecnologias dd { margin: 0.35rem 0 0; font: 600 1.25rem/1.45 var(--titulos); }
+
+.contato { background: var(--petroleo); color: var(--sobre-petroleo); }
+.contato .largura { padding-block: clamp(3rem, 7vw, 5rem); }
+.contato p { margin-top: 0.75rem; color: var(--petroleo-suave); }
+.contato .botao { margin-top: 1.75rem; }
+.contato small { display: block; margin-top: 3.5rem; font-size: 0.875rem; color: var(--petroleo-suave); }
+
+@media (max-width: 44rem) {
+  .fluxo ol, .projeto, .tecnologias dl { grid-template-columns: 1fr; }
+  .fluxo ol { gap: 2.25rem; }
+  .fluxo li + li::before { content: "↓"; left: 0; top: -2rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .menu, .acoes { display: none; } }

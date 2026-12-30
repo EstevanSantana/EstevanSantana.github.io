@@ -3,50 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Página pessoal de Estevan Santana.">
-  <title>Estevan Santana</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --fundo: #ffffff;
-      --texto: #1f2328;
-      --suave: #59636e;
-      --link: #0969da;
+  <title>Estevan Santana | Desenvolvedor full stack .NET e Angular</title>
+  <meta name="description" content="Estevan Santana, desenvolvedor full stack desde 2019. Projetos em C#, ASP.NET Core e Angular, com código aberto no GitHub.">
+  <meta name="author" content="Estevan Santana">
+  <link rel="canonical" href="https://estevansantana.github.io/">
+
+  <!-- Prévia ao compartilhar o link -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Estevan Santana">
+  <meta property="og:title" content="Estevan Santana, desenvolvedor full stack">
+  <meta property="og:description" content="Projetos em C#, ASP.NET Core e Angular, com código aberto no GitHub.">
+  <meta property="og:url" content="https://estevansantana.github.io/">
+  <meta property="og:image" content="https://estevansantana.github.io/assets/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estevan Santana, desenvolvedor full stack">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#0b4a4f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a3b40" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+
+  <!-- Dados estruturados para buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://estevansantana.github.io/",
+    "inLanguage": "pt-BR",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Estevan Santana",
+      "jobTitle": "Desenvolvedor full stack",
+      "url": "https://estevansantana.github.io/",
+      "sameAs": ["https://github.com/EstevanSantana"],
+      "knowsAbout": ["C#", "ASP.NET Core", "Angular", "React", "TypeScript", "SQL Server", "MongoDB", "Azure"]
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --fundo: #0d1117;
-        --texto: #e6edf3;
-        --suave: #9198a1;
-        --link: #4493f8;
-      }
-    }
-    body {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 4rem 1.5rem;
-      background: var(--fundo);
-      color: var(--texto);
-      font: 1.125rem/1.6 system-ui, sans-serif;
-    }
-    h1 { margin: 0 0 1rem; font-size: 2.5rem; line-height: 1.2; }
-    h2 { margin: 2.5rem 0 0.5rem; font-size: 1.375rem; }
-    a { color: var(--link); }
-    footer { margin-top: 4rem; color: var(--suave); font-size: 0.875rem; }
-  </style>
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Estevan Santana</h1>
-    <p>Olá! Boas-vindas à minha página pessoal.</p>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Para adicionar uma seção, copie o bloco abaixo e troque o texto. -->
-    <section>
-      <h2>Contato</h2>
-      <p><a href="https://github.com/EstevanSantana">GitHub</a></p>
+  <header class="topo">
+    <div class="largura">
+      <nav class="menu" aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="apresentacao">
+        <h1>Estevan<br>Santana</h1>
+        <p><strong>Desenvolvedor full stack.</strong> Programo desde 2019, principalmente com C#, ASP.NET Core e Angular.</p>
+        <div class="acoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a href="https://github.com/EstevanSantana">Meu GitHub</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="destaque largura" id="projetos">
+      <h2>Loja Santana</h2>
+      <p>Uma API em ASP.NET Core em que pratico arquitetura de software. Ela separa a escrita da leitura (CQRS): cada caminho tem seu próprio banco de dados.</p>
+
+      <figure class="fluxo">
+        <ol aria-label="Caminho da escrita">
+          <li><b>Comando</b><span>Cadastrar um cliente</span></li>
+          <li><b>Domínio</b><span>Valida as regras e publica eventos</span></li>
+          <li><b>SQL Server</b><span>Banco de escrita</span></li>
+        </ol>
+        <ol aria-label="Caminho da leitura">
+          <li><b>Consulta</b><span>Buscar um cliente</span></li>
+          <li><b>Repositório de leitura</b><span>Busca os dados do cliente</span></li>
+          <li><b>MongoDB</b><span>Banco de leitura</span></li>
+        </ol>
+        <figcaption>Quando um cliente é cadastrado, um evento do domínio leva os dados também para o MongoDB.</figcaption>
+      </figure>
+
+      <p class="tecnicas">Também usa DDD, MediatR, Entity Framework Core, autenticação com JWT, Docker e testes de unidade e de integração com xUnit.</p>
+      <a class="link-projeto" href="https://github.com/EstevanSantana/LojaSantana">Ver o código da Loja Santana</a>
+    </section>
+
+    <section class="projetos largura">
+      <h2>Outros projetos</h2>
+
+      <!-- Para adicionar um projeto, copie um bloco <article> e troque o texto. -->
+      <article class="projeto">
+        <h3>Microsserviços de e-commerce</h3>
+        <div>
+          <p>Estudo de uma loja dividida em serviços de identidade, catálogo, clientes e carrinho, que trocam mensagens entre si e lidam com falhas de comunicação.</p>
+          <p class="com">ASP.NET Core, EasyNetQ, Polly, Refit, Docker</p>
+          <a class="link-projeto" href="https://github.com/EstevanSantana/micro-service-aeterprise-applications">Ver o código dos microsserviços</a>
+        </div>
+      </article>
+
+      <article class="projeto">
+        <h3>ATS</h3>
+        <div>
+          <p>Cadastro de candidatos para processos seletivos, com endereço e currículo.</p>
+          <p class="com">.NET 5, Entity Framework Core, Angular</p>
+          <a class="link-projeto" href="https://github.com/EstevanSantana/ATS">Ver o código do ATS</a>
+        </div>
+      </article>
+
+      <article class="projeto">
+        <h3>EducaMaisBR</h3>
+        <div>
+          <p>Aplicação completa de cadastro de pessoas, com API e interface web.</p>
+          <p class="com">.NET Core, SQLite, Angular</p>
+          <a class="link-projeto" href="https://github.com/EstevanSantana/EducaMaisBR">Ver o código do EducaMaisBR</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="tecnologias largura" id="tecnologias">
+      <h2>Tecnologias</h2>
+      <dl>
+        <div><dt>No servidor</dt><dd>C#, ASP.NET Core, Entity Framework Core</dd></div>
+        <div><dt>Na interface</dt><dd>Angular, React, TypeScript, JavaScript</dd></div>
+        <div><dt>Dados e infraestrutura</dt><dd>SQL Server, MongoDB, Azure, Docker</dd></div>
+      </dl>
     </section>
   </main>
 
-  <footer>© 2026 Estevan Santana</footer>
+  <footer class="contato" id="contato">
+    <div class="largura">
+      <h2>Contato</h2>
+      <p>Meus projetos e novidades ficam no GitHub.</p>
+      <a class="botao" href="https://github.com/EstevanSantana">Abrir meu GitHub</a>
+      <small>© 2026 Estevan Santana</small>
+    </div>
+  </footer>
 </body>
 </html>
